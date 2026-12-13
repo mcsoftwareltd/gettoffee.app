@@ -27,21 +27,24 @@
         <a class="how" href="#how">How it works</a>
         <a class="icons-link" href="#icons">App icons</a>
         <a class="help" href="#support">Support</a>
-        <a class="outline" href="https://studio.gettoffee.app/" rel="noreferrer">Artist dashboard</a>
+        <a class="outline" href="https://studio.gettoffee.app/" rel="noreferrer">Artist Studio</a>
       </nav>
     </header>
     <main id="main">
+
 <section class="hero wrap" aria-labelledby="headline">
   <div class="pitch">
     <h1 id="headline">Notes that<br><span>stick.<svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span></h1>
-    <p>Toffee is a sticky note widget for up to six people. Leave a little “good luck” on a friend’s Home Screen and get a doodle back.</p>
-    <div class="actions">
-      
-        <a class="button" href="mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite">Request a beta invite</a>
-      
-      <a class="watch" href="art/demo.mp4"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 10.5 22 16l-9 5.5z" fill="currentColor"/></svg>Watch demo</a>
-    </div>
-    <p class="platforms">For iPhone and iPad · iOS 27.2 or later</p>
+    <p class="lead">Toffee is a sticky note widget for up to six people. Leave a little “good luck” on a friend’s Home Screen and get a doodle back.</p>
+<div class="access">
+  <div class="actions">
+      <a class="button" href="mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite by email</a>
+      <a class="watch" href="art/exchange.mp4"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 10.5 22 16l-9 5.5z" fill="currentColor"/></svg>Watch demo</a>
+  </div>
+    <p>Send to <span class="recipient">matteo@mcsoftware.dev</span></p>
+</div>
+
+    <p class="platforms"><span>For iPhone and iPad, iOS 27.2 or later</span> <a href="#free">The medium widget is free</a></p>
   </div>
   <div class="preview" role="group" aria-label="Try a shared widget">
   <div class="phone" aria-hidden="true">
@@ -113,14 +116,13 @@ today!</span>
 
     </div>
   </div>
-  <div class="pip">
-    <img src="art/pip.webp" width="768" height="768" fetchpriority="high" alt="Pip, a smiling toffee pudding holding a blue pencil">
-    <span aria-hidden="true">Hi, I’m Pip!</span>
-    <svg aria-hidden="true" viewBox="0 0 56 60"><path d="M5 37q13 2 20 7M15 13l16 18M43 4l1 17"/></svg>
+  <div class="widget-label" aria-hidden="true">
+    Their widget
+    <svg viewBox="0 0 154 63"><path d="M4 13C40 55 98 55 84 25S44 60 106 49Q129 44 148 17M124 23L149 15L146 39"/></svg>
   </div>
   <svg aria-hidden="true" class="rays" viewBox="0 0 64 66"><path d="M9 27 15 6m8 33 28-23M37 54l19-4"/></svg>
   <div class="paper note">
-    <textarea id="message" aria-label="Edit the sample note" rows="2" maxlength="28" wrap="off" readonly spellcheck="false" placeholder="Your note">Good luck
+    <textarea id="message" aria-label="Edit the sample note" aria-describedby="note-status" rows="2" maxlength="28" readonly spellcheck="false" placeholder="Your note">Good luck
 today!</textarea>
     <img class="sticker" src="art/sun.png" alt="">
     <svg class="heart" viewBox="0 0 91 85" aria-hidden="true">
@@ -148,11 +150,10 @@ today!</textarea>
     
       <button type="button" aria-label="Hug sticker" aria-pressed="false"><img src="art/hug.png" width="46" height="46" alt=""></button>
     
-    <button class="reset" type="button" aria-label="Reset sample note">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 12a9 9 0 1 1 .7 7M4 5v8h8"/></svg>
-    </button>
+    <button class="reset" type="button" aria-label="Reset sample note and sticker">Reset</button>
+    <span id="note-status" role="status"></span>
+    <span class="hint">Try a sticker!</span>
   </div>
-  <span class="hint" hidden>Try a sticker!</span>
 </div>
 
 </section>
@@ -172,7 +173,7 @@ today!</textarea>
   </div>
   <div>
     <h2 id="icons-title">Pick your icon.</h2>
-    <p>Try one here. To change it on your device, tap the canvas name in Toffee, then choose <strong>App icon</strong>.</p>
+    <p><span class="try-icon" hidden>Try one here. </span>To change it on your device, tap the canvas name in Toffee, then choose <strong>App icon</strong>.</p>
     <div class="icon-options" role="group" aria-label="Preview a Toffee app icon">
       
         <button type="button" aria-label="Sticky Curl" aria-pressed="true" data-detail="A handwritten note with a drop of caramel." disabled>
@@ -181,10 +182,6 @@ today!</textarea>
       
         <button type="button" aria-label="Snip" aria-pressed="false" data-detail="A cat cutout with a hand-drawn crown." disabled>
           <img src="art/snip.png" width="76" height="76" alt="" loading="lazy">
-        </button>
-      
-        <button type="button" aria-label="Pip" aria-pressed="false" data-detail="A little toffee pudding with a big blue pencil." disabled>
-          <img src="art/pip.png" width="76" height="76" alt="" loading="lazy">
         </button>
       
         <button type="button" aria-label="Sticky Pudding" aria-pressed="false" data-detail="A sponge cake dripping with toffee sauce." disabled>
@@ -205,7 +202,7 @@ today!</textarea>
     <h2 id="artist-title">Draw stickers<br> for Toffee.</h2>
     <p>Already invited? Open Artist Studio to upload your pack, read feedback and see how your stickers are selling.</p>
     <div class="actions">
-      <a class="button" href="https://studio.gettoffee.app/" rel="noreferrer">Artist dashboard</a>
+      <a class="button" href="https://studio.gettoffee.app/" rel="noreferrer">Artist Studio</a>
       <a class="interest" href="mailto:matteo@mcsoftware.dev?subject=Toffee%20artist%20portfolio">Send a portfolio</a>
     </div>
   </div>
@@ -217,12 +214,28 @@ today!</textarea>
     <details><summary>How do I share my canvas?</summary><p>Sign in to iCloud, tap the canvas name and choose <strong>Share this canvas</strong>. Send a direct invitation to one person or choose <strong>Share a family link</strong> for a group. Approve each request in <strong>Sharing</strong>. Up to six people can join in, including you.</p></details>
     <details><summary>Why hasn’t the widget updated?</summary><p>iOS decides when widgets refresh. Open Toffee to check for new notes and refresh the picture on your Home Screen.</p></details>
     <details><summary>Can I keep my notes private?</summary><p>Yes. Your canvas stays in your iCloud account unless you share it. To stop sharing or leave, tap the canvas name and choose Sharing. Read the <a href="privacy/index.html">app privacy policy</a>.</p></details>
-    <details><summary>What’s included for free?</summary><p>Start with the medium widget, basic drawing tools and Basics stickers. One Canvas Plus subscription covers everyone on the canvas and adds more widget sizes, brushes and daily Memories. Some sticker packs are sold separately.</p></details>
+    <details id="free"><summary>What’s included for free?</summary><p>Start with the medium widget, basic drawing tools and Basics stickers. One Canvas Plus subscription covers everyone on the canvas and adds more widget sizes, brushes and daily Memories. Some sticker packs are sold separately.</p></details>
+<div class="access">
+  <div class="actions">
+      <a class="button" href="mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite by email</a>
+  </div>
+    <p>Send to <span class="recipient">matteo@mcsoftware.dev</span></p>
+</div>
+
   </div>
 </section>
 <dialog aria-label="Toffee app demo">
   <form method="dialog"><button aria-label="Close demo">×</button></form>
-  <video controls playsinline preload="none" poster="art/demo.webp" src="art/demo.mp4" aria-label="A short silent demo of browsing stickers, placing a heart and underlining a note"></video>
+  <video controls playsinline preload="none" poster="art/exchange.webp" src="art/exchange.mp4" aria-label="A friend sees your note when their widget refreshes. They draw a heart on the shared canvas. You see it the next time your widget refreshes."></video>
+  <div class="playback-error" hidden>
+    <h2>Demo unavailable</h2>
+    <p role="alert">This video could not play. Try again or open the video directly.</p>
+    <p>A friend sees your note when their widget refreshes. They draw a heart on the shared canvas. You see it the next time your widget refreshes.</p>
+    <div class="actions">
+      <button class="button" type="button">Retry</button>
+      <a href="art/exchange.mp4">Open video</a>
+    </div>
+  </div>
 </dialog>
 <script defer src="toffee.js"></script>
 </main>

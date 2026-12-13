@@ -5,13 +5,22 @@ const mirror = preview.querySelector('[data-mirror]')
 const edit = preview.querySelector('.edit')
 const tray = preview.querySelector('.tray')
 const choices = tray.querySelectorAll('[aria-pressed]')
+const noteStatus = preview.querySelector('#note-status')
 
 function updateText() {
   mirror.textContent = input.value || input.placeholder
-  // Fit using the actual rendered font, including wide characters and emoji.
-  preview.style.setProperty('--scale', 1)
-  const scale = Math.min(input.clientWidth / input.scrollWidth, mirror.clientWidth / mirror.scrollWidth)
-  if (scale < 1) preview.style.setProperty('--scale', scale * 0.96)
+  // Let the browser wrap both lines without moving the caret or inserting breaks.
+  const fits = node => node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1
+  for (const scale of [1, .92, .84, .76, .68]) {
+    preview.style.setProperty('--scale', scale)
+    if (fits(input) && fits(mirror)) break
+  }
+  const left = input.maxLength - input.value.length
+  if (!fits(input) || !fits(mirror)) noteStatus.textContent = 'Shorten your note to fit two lines.'
+  else if (!left) noteStatus.textContent = `Two lines max. ${input.maxLength}-character limit reached.`
+  else noteStatus.textContent = document.activeElement === input
+    ? `Two lines max. ${left} character${left === 1 ? '' : 's'} left.`
+    : ''
 }
 
 function chooseSticker(button) {
@@ -24,14 +33,31 @@ function chooseSticker(button) {
   }
 }
 
-input.addEventListener('input', () => {
-  // Keep pasted paragraphs to the same two lines as the Home Screen widget.
-  const [first, ...rest] = input.value.split('\n')
-  if (rest.length > 1) input.value = first + '\n' + rest.join(' ')
-  updateText()
+function checkInsertion(event, text) {
+  const next = input.value.slice(0, input.selectionStart) + text + input.value.slice(input.selectionEnd)
+  if (next.length > input.maxLength || next.split('\n').length > 2) {
+    event.preventDefault()
+    const action = event.type === 'paste' ? 'Paste skipped.' : 'Limit reached.'
+    noteStatus.textContent = `${action} Max ${input.maxLength} characters, 2 lines.`
+  }
+}
+
+// WebKit can truncate clipboard text to maxlength before firing beforeinput.
+input.addEventListener('paste', event => {
+  checkInsertion(event, event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n'))
 })
+input.addEventListener('beforeinput', event => {
+  if (event.isComposing || !event.inputType.startsWith('insert')) return
+  checkInsertion(event, event.inputType === 'insertLineBreak' ? '\n' : event.data || '')
+})
+input.addEventListener('scroll', () => {
+  mirror.scrollTop = input.scrollTop * mirror.clientHeight / input.clientHeight
+})
+input.addEventListener('input', updateText)
+input.addEventListener('focus', updateText)
+input.addEventListener('blur', updateText)
 input.readOnly = false
-edit.hidden = tray.hidden = preview.querySelector('.hint').hidden = false
+edit.hidden = tray.hidden = false
 updateText()
 window.addEventListener('resize', updateText)
 edit.addEventListener('click', () => {
@@ -49,6 +75,7 @@ tray.querySelector('.reset').addEventListener('click', () => {
 const iconChoices = document.querySelectorAll('.icon-options button')
 const iconSample = document.querySelector('.icon-sample .app-icon')
 const iconCaption = document.querySelector('.icon-caption')
+document.querySelector('.try-icon').hidden = false
 for (const button of iconChoices) {
   button.disabled = false
   button.addEventListener('click', () => {
@@ -61,14 +88,43 @@ for (const button of iconChoices) {
   })
 }
 
+// Open the answer before the browser scrolls, even on a second visit to the same hash.
+const free = document.querySelector('#free')
+document.querySelector('a[href="#free"]').addEventListener('click', () => { free.open = true })
+function revealFreePlan() {
+  if (location.hash === '#free') free.open = true
+}
+window.addEventListener('hashchange', revealFreePlan)
+revealFreePlan()
+
 const demo = document.querySelector('dialog')
 const video = demo.querySelector('video')
 if (demo.showModal) {
+  const fallback = demo.querySelector('.playback-error')
+  function showPlaybackError() {
+    video.hidden = true
+    fallback.hidden = false
+    if (demo.open) fallback.querySelector('button').focus()
+  }
+  function playDemo() {
+    // When autoplay is blocked, the native play button still works.
+    video.play().catch(error => {
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') showPlaybackError()
+    })
+  }
+  video.addEventListener('error', showPlaybackError)
+  fallback.querySelector('button').addEventListener('click', () => {
+    fallback.hidden = true
+    video.hidden = false
+    video.focus()
+    video.load()
+    playDemo()
+  })
   document.querySelector('.watch').addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     demo.showModal()
-    video.play().catch(() => { /* Native controls remain available. */ })
+    if (!video.hidden) playDemo()
   })
   demo.addEventListener('close', () => video.pause())
   demo.addEventListener('click', event => {
