@@ -136,12 +136,13 @@ if (demo.showModal) {
 const analytics = document.querySelector('#analytics')
 if (analytics && location.origin === 'https://gettoffee.app') {
   const id = analytics.dataset.id
+  const disableFlag = `ga-disable-${id}`
   const settings = document.querySelector('#cookie-settings')
   const lifetime = 180 * 24 * 60 * 60
   const choice = document.cookie.match(/(?:^|;\s*)toffee_analytics=(allow|decline)(?:;|$)/)?.[1]
 
   function startAnalytics() {
-    window[`ga-disable-${id}`] = false
+    window[disableFlag] = false
     if (window.gtag) return
     window.dataLayer = []
     window.gtag = function () { window.dataLayer.push(arguments) }
@@ -165,6 +166,12 @@ if (analytics && location.origin === 'https://gettoffee.app') {
     tag.async = true
     tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
     document.head.append(tag)
+
+    for (const link of document.querySelectorAll('[data-beta-invite]')) {
+      link.addEventListener('click', () => {
+        if (!window[disableFlag]) gtag('event', 'beta_invite_click')
+      })
+    }
   }
 
   settings.hidden = false
@@ -179,7 +186,7 @@ if (analytics && location.origin === 'https://gettoffee.app') {
       if (button.value === 'allow') {
         startAnalytics()
       } else {
-        window[`ga-disable-${id}`] = true
+        window[disableFlag] = true
         for (const name of ['_ga', `_ga_${id.slice(2)}`]) {
           document.cookie = `${name}=; Max-Age=0; Path=/; Secure`
         }
