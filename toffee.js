@@ -131,3 +131,61 @@ if (demo.showModal) {
     if (event.target === demo) demo.close()
   })
 }
+
+// Load Google only after opt in, and only on the public landing page.
+const analytics = document.querySelector('#analytics')
+if (analytics && location.origin === 'https://gettoffee.app') {
+  const id = analytics.dataset.id
+  const settings = document.querySelector('#cookie-settings')
+  const lifetime = 180 * 24 * 60 * 60
+  const choice = document.cookie.match(/(?:^|;\s*)toffee_analytics=(allow|decline)(?:;|$)/)?.[1]
+
+  function startAnalytics() {
+    window[`ga-disable-${id}`] = false
+    if (window.gtag) return
+    window.dataLayer = []
+    window.gtag = function () { window.dataLayer.push(arguments) }
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    })
+    gtag('js', new Date())
+    gtag('config', id, {
+      page_location: document.querySelector('link[rel=canonical]').href,
+      page_referrer: '',
+      cookie_domain: 'none',
+      cookie_expires: lifetime,
+      cookie_update: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    })
+    const tag = document.createElement('script')
+    tag.async = true
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
+    document.head.append(tag)
+  }
+
+  settings.hidden = false
+  settings.addEventListener('click', () => {
+    analytics.hidden = false
+    analytics.querySelector('button').focus()
+  })
+  for (const button of analytics.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      document.cookie = `toffee_analytics=${button.value}; Max-Age=${lifetime}; Path=/; Secure; SameSite=Lax`
+      analytics.hidden = true
+      if (button.value === 'allow') {
+        startAnalytics()
+      } else {
+        window[`ga-disable-${id}`] = true
+        for (const name of ['_ga', `_ga_${id.slice(2)}`]) {
+          document.cookie = `${name}=; Max-Age=0; Path=/; Secure`
+        }
+      }
+    })
+  }
+  if (choice === 'allow') startAnalytics()
+  analytics.hidden = Boolean(choice)
+}

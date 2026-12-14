@@ -135,6 +135,19 @@ details p { padding: 0 25px 22px 0 }
 footer { border-top: 1px solid var(--faint); color: #675e6d; padding-block: 28px; font-size: 15px }
 footer nav { gap: 22px; font-size: 15px; flex-wrap: wrap }
 footer a { font-weight: 620 }
+#cookie-settings { min-height: 44px }
+#cookie-settings:hover { color: var(--caramel) }
+#analytics {
+  position: sticky; bottom: 0; z-index: 2; background: white; border-top: 1px solid var(--faint);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 24px;
+  padding: 14px 5%; font-size: 15px; text-align: center;
+}
+#analytics a { color: var(--caramel); text-decoration: underline; text-underline-offset: .2em }
+#analytics .actions { gap: 12px; font-size: inherit }
+#analytics button { min-width: 100px; min-height: 44px }
+@media (max-height: 450px) {
+  #analytics { position: static }
+}
 dialog { border: none; padding: 0; color: var(--ink); background: transparent; overflow: visible }
 dialog::backdrop { background: #161425c9; backdrop-filter: blur(8px) }
 dialog form button { position: absolute; z-index: 1; right: -8px; top: -14px; min-width: 44px; height: 44px; font-size: 30px; border-radius: 50%; background: white; box-shadow: 0 2px 8px #39202124 }
