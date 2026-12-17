@@ -13,14 +13,12 @@ function updateText() {
   const fits = node => node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1
   for (const scale of [1, .92, .84, .76, .68]) {
     preview.style.setProperty('--scale', scale)
-    if (fits(input) && fits(mirror)) break
+    if (fits(input) && fits(mirror)) {
+      noteStatus.textContent = ''
+      return
+    }
   }
-  const left = input.maxLength - input.value.length
-  if (!fits(input) || !fits(mirror)) noteStatus.textContent = 'Shorten your note to fit two lines.'
-  else if (!left) noteStatus.textContent = `Two lines max. ${input.maxLength}-character limit reached.`
-  else noteStatus.textContent = document.activeElement === input
-    ? `Two lines max. ${left} character${left === 1 ? '' : 's'} left.`
-    : ''
+  noteStatus.textContent = 'Shorten your note to fit two lines.'
 }
 
 function chooseSticker(button) {
@@ -54,7 +52,6 @@ input.addEventListener('scroll', () => {
   mirror.scrollTop = input.scrollTop * mirror.clientHeight / input.clientHeight
 })
 input.addEventListener('input', updateText)
-input.addEventListener('focus', updateText)
 input.addEventListener('blur', updateText)
 input.readOnly = false
 edit.hidden = tray.hidden = false
@@ -71,28 +68,9 @@ tray.querySelector('.reset').addEventListener('click', () => {
   chooseSticker(choices[0])
 })
 
-// Only the two example Home Screens change. The brand and site icon stay on Sticky Curl.
-const iconChoices = document.querySelectorAll('.icon-options button')
-const iconSample = document.querySelector('.icon-sample .app-icon')
-const iconCaption = document.querySelector('.icon-caption')
-document.querySelector('.try-icon').hidden = false
-for (const button of iconChoices) {
-  button.disabled = false
-  button.addEventListener('click', () => {
-    for (const option of iconChoices) option.setAttribute('aria-pressed', String(option === button))
-    const source = button.querySelector('img').getAttribute('src')
-    iconSample.src = source
-    preview.querySelector('[data-home-icon]').setAttribute('href', source)
-    iconCaption.querySelector('strong').textContent = button.getAttribute('aria-label')
-    iconCaption.querySelector('span').textContent = button.dataset.detail
-  })
-}
-
-// Open the answer before the browser scrolls, even on a second visit to the same hash.
-const free = document.querySelector('#free')
-document.querySelector('a[href="#free"]').addEventListener('click', () => { free.open = true })
+// Keep existing links to the free plan FAQ working.
 function revealFreePlan() {
-  if (location.hash === '#free') free.open = true
+  if (location.hash === '#free') document.querySelector('#free').open = true
 }
 window.addEventListener('hashchange', revealFreePlan)
 revealFreePlan()

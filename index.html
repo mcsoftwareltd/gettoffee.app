@@ -3,7 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#fff9ef">
+    <meta name="theme-color" content="#fff0df">
+
+
+
+
+
     <title>Toffee: sticky note widget for iPhone and iPad</title>
     <meta name="description" content="Toffee is a sticky note widget for iPhone and iPad. Share handwritten notes, doodles and photo stickers with up to five friends right on your Home Screens.">
     <meta name="robots" content="max-image-preview:large">
@@ -21,19 +26,19 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="The Toffee sticky note icon surrounded by cat, heart, star and flower stickers.">
+    <meta property="og:image:alt" content="Toffee. Friends that stick. A wrapped toffee with a hand-drawn heart on peach graph paper.">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Toffee: sticky note widget for iPhone and iPad">
     <meta name="twitter:description" content="Toffee is a sticky note widget for iPhone and iPad. Share handwritten notes, doodles and photo stickers with up to five friends right on your Home Screens.">
     <meta name="twitter:image" content="https://gettoffee.app/art/share.png">
-    <meta name="twitter:image:alt" content="The Toffee sticky note icon surrounded by cat, heart, star and flower stickers.">
-    
-    
-    
+    <meta name="twitter:image:alt" content="Toffee. Friends that stick. A wrapped toffee with a hand-drawn heart on peach graph paper.">
+
+
+
     <link rel="icon" type="image/png" sizes="360x360" href="art/icon.png">
     <link rel="apple-touch-icon" sizes="360x360" href="art/icon.png">
-    <link rel="stylesheet" href="toffee.css">
+    <link rel="stylesheet" href="toffee.css?v=2">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -41,28 +46,26 @@
       <a class="logo" href="#main" aria-label="Toffee home"><img src="art/icon.png" alt="" width="44" height="44">Toffee</a>
       <nav aria-label="Main">
         <a class="how" href="#how">How it works</a>
-        <a class="icons-link" href="#icons">App icons</a>
         <a class="help" href="#support">Support</a>
         <a class="outline" href="https://studio.gettoffee.app/" rel="noreferrer">Artist Studio</a>
       </nav>
     </header>
     <main id="main">
 
-<section class="hero wrap" aria-labelledby="headline">
-  <div class="pitch">
-    <h1 id="headline">Notes that<br><span>stick.<svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span></h1>
-    <p class="lead">Toffee is a sticky note widget for up to six people. Leave a little “good luck” on a friend’s Home Screen and get a doodle back.</p>
-<div class="access">
+<section class="hero" aria-labelledby="headline">
+  <div class="wrap">
+    <div class="pitch">
+      <h1 id="headline">Friends that<br><span><em>stick.</em><svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span><img src="art/toffee.webp" alt="" width="144" height="144"></h1>
+      <p class="lead">Leave a note on a friend's Home Screen and get a doodle back. With Toffee's sticky note widget, up to 6 people can draw together.</p><div class="access">
   <div class="actions">
-      <a class="button" data-beta-invite href="mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite by email</a>
+      <a class="button" data-beta-invite aria-label="Request a beta invite by email" href="mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite</a>
       <a class="watch" href="art/exchange.mp4"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 10.5 22 16l-9 5.5z" fill="currentColor"/></svg>Watch demo</a>
   </div>
-    <p>Send to <span class="recipient">matteo@mcsoftware.dev</span></p>
 </div>
 
-    <p class="platforms"><span>For iPhone and iPad, iOS 27.2 or later</span> <a href="#free">The medium widget is free</a></p>
-  </div>
-  <div class="preview" role="group" aria-label="Try a shared widget">
+      <p class="platforms">For iPhone and iPad</p>
+    </div>
+    <div class="preview" role="group" aria-label="Try a shared widget">
   <div class="phone" aria-hidden="true">
     <svg class="screen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 664" fill="white">
   <defs>
@@ -97,7 +100,7 @@
     <use href="#petal" transform="rotate(180 25 25)" fill="#488efa"/><use href="#petal" transform="rotate(225 25 25)" fill="#9762d6"/>
     <use href="#petal" transform="rotate(270 25 25)" fill="#ff5375"/><use href="#petal" transform="rotate(315 25 25)" fill="#ff732c"/>
   </g>
-  <image data-home-icon="" href="art/icon.png" x="247" y="235" width="50" height="50"/>
+  <image href="art/icon.png" x="247" y="235" width="50" height="50"/>
   <g transform="translate(13 578)">
     <rect width="294" height="72" rx="28" fill-opacity=".32" stroke="#ffffff80"/>
     <g transform="translate(10 11)">
@@ -154,63 +157,37 @@ today!</textarea>
     </button>
   </div>
   <div class="tray" role="group" aria-label="Choose a sticker for both notes" hidden>
-    
-    
+
+
       <button type="button" aria-label="Sun sticker" aria-pressed="true"><img src="art/sun.png" width="46" height="46" alt=""></button>
-    
+
       <button type="button" aria-label="Heart sticker" aria-pressed="false"><img src="art/heart.png" width="46" height="46" alt=""></button>
-    
+
       <button type="button" aria-label="Pizza sticker" aria-pressed="false"><img src="art/pizza.png" width="46" height="46" alt=""></button>
-    
+
       <button type="button" aria-label="Flowers sticker" aria-pressed="false"><img src="art/flowers.png" width="46" height="46" alt=""></button>
-    
+
       <button type="button" aria-label="Hug sticker" aria-pressed="false"><img src="art/hug.png" width="46" height="46" alt=""></button>
-    
+
     <button class="reset" type="button" aria-label="Reset sample note and sticker">Reset</button>
     <span id="note-status" role="status"></span>
-    <span class="hint">Try a sticker!</span>
+    <span class="hint">Edit the note or try a sticker.</span>
   </div>
 </div>
 
+  </div>
 </section>
 <section class="steps wrap" id="how" aria-labelledby="how-heading">
   <h2 id="how-heading">How it works</h2>
+  <div class="canvas">
+    <div class="device"><img src="art/boards.webp" alt="My boards in Toffee, showing shared notes with family and friends." width="706" height="1535" loading="lazy"></div>
+    <div class="device"><img src="art/canvas.webp" alt="A pink canvas with a hug sticker and You got this! inside the widget frame. The sticker tray is open below." width="706" height="1535" loading="lazy"></div>
+  </div>
   <ol>
-    <li><img src="art/flowers.png" width="82" height="82" alt="" loading="lazy"><h3>Make a note.</h3><p>Write with your finger or Apple Pencil. Turn a photo of your cat into a sticker and give it a little holographic shine.</p></li>
-    <li><img src="art/hug.png" width="82" height="82" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members through iCloud. Everyone can draw on the same canvas, or you can keep one just for you.</p></li>
-    <li><img src="art/icon.png" class="app-icon" width="74" height="74" alt="" loading="lazy"><h3>Pin it to your screen.</h3><p>Add the Toffee widget and frame your favourite part of the canvas. New notes appear there as the widget refreshes.</p></li>
+    <li><img src="art/flowers.png" width="56" height="56" alt="" loading="lazy"><h3>Make a note.</h3><p>Write with your finger or Apple Pencil. Turn a photo of your cat into a sticker and give it a little holographic shine.</p></li>
+    <li><img src="art/hug.png" width="56" height="56" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members through iCloud. You can also keep a canvas just for you.</p></li>
+    <li><img src="art/icon.png" class="app-icon" width="50" height="50" alt="" loading="lazy"><h3>Pin it to your screen.</h3><p>Add the Toffee widget and frame your favourite part of the canvas. New notes appear when the widget refreshes.</p></li>
   </ol>
-</section>
-<section class="icons wrap" id="icons" aria-labelledby="icons-title">
-  <div class="icon-sample" aria-hidden="true">
-    <img class="wallpaper" src="art/sunset.svg" width="320" height="664" alt="" loading="lazy">
-    <img class="app-icon" src="art/icon.png" width="160" height="160" alt="" loading="lazy">
-    <span>Toffee</span>
-  </div>
-  <div>
-    <h2 id="icons-title">Pick your icon.</h2>
-    <p><span class="try-icon" hidden>Try one here. </span>To change it on your device, tap the canvas name in Toffee, then choose <strong>App icon</strong>.</p>
-    <div class="icon-options" role="group" aria-label="Preview a Toffee app icon">
-      
-        <button type="button" aria-label="Sticky Curl" aria-pressed="true" data-detail="A handwritten note with a drop of caramel." disabled>
-          <img src="art/icon.png" width="76" height="76" alt="" loading="lazy">
-        </button>
-      
-        <button type="button" aria-label="Snip" aria-pressed="false" data-detail="A cat cutout with a hand-drawn crown." disabled>
-          <img src="art/snip.png" width="76" height="76" alt="" loading="lazy">
-        </button>
-      
-        <button type="button" aria-label="Sticky Pudding" aria-pressed="false" data-detail="A sponge cake dripping with toffee sauce." disabled>
-          <img src="art/sticky-pudding.png" width="76" height="76" alt="" loading="lazy">
-        </button>
-      
-        <button type="button" aria-label="Foil Star" aria-pressed="false" data-detail="A winking star with a holographic shine." disabled>
-          <img src="art/foil-star.png" width="76" height="76" alt="" loading="lazy">
-        </button>
-      
-    </div>
-    <p class="icon-caption" aria-live="polite" aria-atomic="true"><strong>Sticky Curl</strong> <span>A handwritten note with a drop of caramel.</span></p>
-  </div>
 </section>
 <section id="artists" class="artists wrap" aria-labelledby="artist-title">
   <img src="art/artists.svg" width="560" height="510" alt="A sticker sheet with a smiling cat, star, heart and flower" loading="lazy">
@@ -226,16 +203,14 @@ today!</textarea>
 <section class="support wrap" id="support" aria-labelledby="questions">
   <div><h2 id="questions">Need a hand?</h2><p><a href="mailto:matteo@mcsoftware.dev?subject=Toffee%20support">Email support</a></p></div>
   <div>
-    <details><summary>How do I add the widget?</summary><p>Touch and hold an empty spot on your Home Screen. Tap Edit, then Add Widget. Search for Toffee, choose a size and tap Add Widget. The medium widget is free.</p></details>
-    <details><summary>How do I share my canvas?</summary><p>Sign in to iCloud, tap the canvas name and choose <strong>Share this canvas</strong>. Send a direct invitation to one person or choose <strong>Share a family link</strong> for a group. Approve each request in <strong>Sharing</strong>. Up to six people can join in, including you.</p></details>
+    <details><summary>How do I add the widget?</summary><p>On iOS or iPadOS 26.4 or later, touch and hold an empty spot on your Home Screen. Tap Edit, then Add Widget. Search for Toffee, choose a size and tap Add Widget. The medium widget is free.</p><p>To choose which board it shows, touch and hold the widget and tap <strong>Edit Widget</strong>.</p></details>
+    <details><summary>How do I share my canvas?</summary><p>Sign in to iCloud, tap the canvas name and choose <strong>Share this canvas</strong>, then <strong>Share invite link</strong>. Each guest opens the link to request access. Check who asked and approve each person in <strong>Sharing</strong>. They open the same link again to join. Up to six people can draw together, including you.</p></details>
     <details><summary>Why hasn’t the widget updated?</summary><p>iOS decides when widgets refresh. Open Toffee to check for new notes and refresh the picture on your Home Screen.</p></details>
-    <details><summary>Can I keep my notes private?</summary><p>Yes. Your canvas stays in your iCloud account unless you share it. To stop sharing or leave, tap the canvas name and choose Sharing. Read the <a href="privacy/index.html">app privacy policy</a>.</p></details>
-    <details id="free"><summary>What’s included for free?</summary><p>Start with the medium widget, basic drawing tools and Basics stickers. One Canvas Plus subscription covers everyone on the canvas and adds more widget sizes, brushes and daily Memories. Some sticker packs are sold separately.</p></details>
-<div class="access">
+    <details><summary>Can I keep my notes private?</summary><p>Yes. Your own canvas stays private unless you share it. Joining another canvas does not share your existing notes or photos. Everyone who joins can see and edit the whole shared canvas. To stop sharing or leave, tap the canvas name and choose <strong>Sharing</strong>. Read the <a href="privacy/index.html">app privacy policy</a>.</p></details>
+    <details id="free"><summary>What’s included for free?</summary><p>Start with the medium widget, basic drawing tools and Basics stickers. One Canvas Plus subscription covers everyone on the canvas and adds more widget sizes, brushes and daily Memories. Some sticker packs are sold separately.</p></details><div class="access">
   <div class="actions">
-      <a class="button" data-beta-invite href="mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite by email</a>
+      <a class="button" data-beta-invite aria-label="Request a beta invite by email" href="mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite</a>
   </div>
-    <p>Send to <span class="recipient">matteo@mcsoftware.dev</span></p>
 </div>
 
   </div>
@@ -253,21 +228,23 @@ today!</textarea>
     </div>
   </div>
 </dialog>
-<script defer src="toffee.js"></script>
+<script defer src="toffee.js?v=2"></script>
 </main>
     <footer class="wrap">
       <span>Made by <a href="https://mcsoftware.dev/">MC Software</a></span>
       <nav aria-label="Footer">
         <a href="#support">Support</a>
         <a href="privacy/index.html">Privacy</a>
-        
+
         <button type="button" id="cookie-settings" aria-controls="analytics" hidden>Cookie settings</button>
-        
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
+
+        <a href="terms/index.html">Sharing rules</a>
+        <a href="terms/index.html#report">Report a problem</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">App licence</a>
         <a href="art/FluentEmoji-LICENSE.txt">Sticker credits</a>
       </nav>
     </footer>
-    
+
     <aside id="analytics" aria-label="Analytics cookies" data-id="G-7VNG6S37MS" hidden>
       <p>We use optional Google Analytics cookies to count visits and beta invite clicks. <a href="privacy/index.html#website">Privacy</a></p>
       <div class="actions">
@@ -275,6 +252,6 @@ today!</textarea>
         <button type="button" class="outline" value="decline">Decline</button>
       </div>
     </aside>
-    
+
   </body>
 </html>
