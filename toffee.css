@@ -121,7 +121,7 @@ html:has(#android-sheet[open]) { overflow: hidden }
 .paper { width: 65%; top: 39%; left: 0; transform: rotate(-7deg); border-radius: 2.7cqw; box-shadow: inset 0 .25cqw .3cqw #ffffffe6, 0 .5cqw .8cqw #74371217, 0 2.5cqw 5cqw #57382732 }
 .paper::before { content: ""; position: absolute; width: 24%; height: 17%; left: 68%; top: -9%; background: repeating-linear-gradient(92deg,#ffb0ac85 0 6px,#ffd2bf80 6px 9px), #ffa986a1; transform: rotate(3deg); clip-path: polygon(0 0,100% 0,98% 16%,100% 26%,98% 39%,100% 57%,98% 78%,100% 100%,0 100%,2% 79%,0 65%,2% 48%,0 15%) }
 .sticker { width: 32%; position: absolute; right: 3%; top: 14%; transform: rotate(9deg); pointer-events: none }
-.sticker { filter: drop-shadow(1px 2px 0 white) drop-shadow(-2px -1px 0 white) drop-shadow(0 3px 2px #1d183326) }
+.sticker, .samples img { filter: drop-shadow(1px 2px 0 white) drop-shadow(-2px -1px 0 white) drop-shadow(0 3px 2px #1d183326) }
 .note textarea, [data-mirror] {
   position: absolute; top: 44%; left: 5%; width: 59%; height: 2.5em;
   color: #562719; font: bold calc(10.2cqw * var(--scale))/1.25 var(--pen);
@@ -169,14 +169,29 @@ h3 { font-size: clamp(23px,2.1vw,30px); margin-bottom: 8px }
 .steps li img { grid-row: span 2; justify-self: center; transform: rotate(-8deg) }
 .steps li:nth-child(2) img { transform: rotate(6deg) }
 .steps p, .artists p, .support details p, .policy p, .policy li { color: var(--soft); text-wrap: pretty }
+.stickers { border-top: 1px solid var(--faint); padding-block: clamp(56px,7vw,96px); text-align: center }
+.stickers p { max-width: 38em; margin: 20px auto 0; color: var(--soft); text-wrap: balance }
+.stickers p + p { margin-top: 12px }
+.stickers figure { max-width: 900px; margin: clamp(32px,4vw,54px) auto 0 }
+.packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin: 0; padding: 0; list-style: none; font: 800 clamp(16px,2.1vw,24px)/1.2 var(--round); letter-spacing: -.03em }
+.samples { display: flex; justify-content: center; align-items: center; margin-bottom: 16px }
+.samples img { width: 33%; height: auto; transform: rotate(-14deg) }
+.samples img:nth-child(2) { width: 41%; margin-inline: -6%; transform: translateY(-7%); z-index: 1 }
+.samples img:last-child { transform: rotate(14deg) }
+.stickers figcaption { margin-top: 24px; color: var(--soft); font-size: 15px; text-wrap: balance }
+.artist-packs { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 4%; font-size: clamp(19px,2.1vw,24px) }
+.artist-packs li { width: min(100%, 260px); overflow-wrap: anywhere; text-wrap: balance }
+.artist-packs img { width: min(100%, 176px); height: auto; margin: 0 auto 16px }
+.artist-packs a { display: inline-block; padding-block: 10px; font: 650 16px/1.5 system-ui, sans-serif; letter-spacing: normal }
+.artist-packs a:hover { color: var(--ink) }
 .artists { background: #f9e5dc; padding: 5% 7%; display: grid; align-items: center; grid-template-columns: 40% 54%; gap: 6%; border-radius: 32px }
 .artists img { width: 100%; height: auto }
 .artists p { margin: 20px 0 28px; max-width: 26em }
-.interest, .support a:not(.button), .policy a { text-decoration: underline; text-underline-offset: .2em }
+.interest, .stickers a, .support a:not(.button), .policy a { text-decoration: underline; text-underline-offset: .2em }
 .interest { display: inline-flex; align-items: center }
 .support { display: grid; grid-template-columns: 39% 1fr; gap: 6%; padding-block: clamp(72px,9vw,150px) }
 .support h2 { margin-bottom: 20px }
-.support a:not(.button), .policy a { color: var(--accent); font-weight: 650 }
+.stickers a, .support a:not(.button), .policy a { color: var(--accent); font-weight: 650 }
 .support .access { margin-top: 32px }
 details { border-bottom: 1px solid var(--faint) }
 details:first-child { border-top: 1px solid var(--faint) }
@@ -240,7 +255,7 @@ video { border-radius: 22px; display: block; width: min(85vw, 48dvh); aspect-rat
   .steps { grid-template-columns: 1fr; justify-items: center; padding-block: 60px }
   .canvas { grid-area: auto; width: min(90%, 390px); margin-bottom: 48px }
   .steps ol { max-width: 490px }
-  .steps p { font-size: 16px }
+  .steps p, .stickers p { font-size: 16px }
   .artists { text-align: center; display: flex; flex-direction: column; padding: 32px 5% 44px; gap: 20px }
   .artists img { max-width: min(56vw,260px) }
   .artists br { display: none }
@@ -267,6 +282,10 @@ video { border-radius: 22px; display: block; width: min(85vw, 48dvh); aspect-rat
   .tray [aria-pressed] { width: clamp(44px,10.9vw,49px) }
   .steps li { grid-template-columns: 44px 1fr }
   .steps li img { width: 42px; height: auto }
+  .artist-packs { gap: 22px }
+  .artist-packs li { display: grid; grid-template-columns: 34% minmax(0, 1fr); align-items: center; gap: 20px; width: min(100%, 360px); text-align: left }
+  .artist-packs img { margin: 0 }
+  .artist-packs a { padding-block: 6px; margin-bottom: -6px }
   .artists { border-radius: 26px }
   .support { padding-block: 58px }
   summary { font-size: 18px }
@@ -277,6 +296,7 @@ video { border-radius: 22px; display: block; width: min(85vw, 48dvh); aspect-rat
   .preview { margin-bottom: 28px }
 }
 @media (max-width: 410px) {
+  .packs:not(.artist-packs) { gap: 2%; font-size: clamp(14px,4.2vw,16px) }
   .actions { font-size: 14px; gap: 6px 12px }
   .button { padding: 14px 12px }
 }

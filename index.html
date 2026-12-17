@@ -38,7 +38,7 @@
 
     <link rel="icon" type="image/png" sizes="360x360" href="art/icon.png">
     <link rel="apple-touch-icon" sizes="360x360" href="art/icon.png">
-    <link rel="stylesheet" href="toffee.css?v=6">
+    <link rel="stylesheet" href="toffee.css?v=7">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -188,14 +188,48 @@ today!</textarea>
 <section class="steps wrap" id="how" aria-labelledby="how-heading">
   <h2 id="how-heading">How it works</h2>
   <div class="canvas">
-    <div class="device"><img src="art/boards.webp" alt="My boards in Toffee, showing shared notes with family and friends." width="706" height="1535" loading="lazy"></div>
-    <div class="device"><img src="art/canvas.webp" alt="A pink canvas with a hug sticker and You got this! inside the widget frame. The sticker tray is open below." width="706" height="1535" loading="lazy"></div>
+    <div class="device"><img src="art/boards.webp?v=2" alt="My boards in Toffee, showing shared notes with family and friends." width="706" height="1535" loading="lazy"></div>
+    <div class="device"><img src="art/canvas.webp?v=2" alt="A pink canvas with a hug sticker and You got this! inside the widget frame. The sticker tray is open below." width="706" height="1535" loading="lazy"></div>
   </div>
   <ol>
     <li><img src="art/flowers.png" width="56" height="56" alt="" loading="lazy"><h3>Make a note.</h3><p>Write with your finger or Apple Pencil. Turn a photo of your cat into a sticker and give it a little holographic shine.</p></li>
     <li><img src="art/hug.png" width="56" height="56" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members through iCloud. You can also keep a canvas just for you.</p></li>
     <li><img src="art/icon.png" class="app-icon" width="50" height="50" alt="" loading="lazy"><h3>Pin it to your screen.</h3><p>Add the Toffee widget and frame your favourite part of the canvas. New notes appear when the widget refreshes.</p></li>
   </ol>
+</section>
+<section id="stickers" class="stickers wrap" aria-labelledby="stickers-title">
+  <h2 id="stickers-title">Support real artists.</h2>
+  <p>It takes skill to make a few lines feel like a hug. We work with independent artists who bring that warmth and wit to the notes you share.</p>
+  <p>Choose a sticker pack from an artist you love to support their work.</p>
+  <figure data-feed="https://studio.gettoffee.app/api/v1/landing-packs">
+    <ul class="packs">
+      <li>
+        <div class="samples">
+          <img src="art/flowers.png" width="96" height="96" alt="Bouquet" loading="lazy">
+          <img src="art/heart.png" width="96" height="96" alt="Red heart" loading="lazy">
+          <img src="art/pizza.png" width="96" height="96" alt="Slice of pizza" loading="lazy">
+        </div>
+        Basics
+      </li>
+      <li>
+        <div class="samples">
+          <img src="art/eyes.webp" width="96" height="96" alt="Sideways glance" loading="lazy">
+          <img src="art/melting.webp" width="96" height="96" alt="Melting smile" loading="lazy">
+          <img src="art/popcorn.webp" width="96" height="96" alt="Popcorn" loading="lazy">
+        </div>
+        Memes
+      </li>
+      <li>
+        <div class="samples">
+          <img src="art/tree.webp" width="96" height="96" alt="Christmas tree" loading="lazy">
+          <img src="art/gingerbread.webp" width="96" height="96" alt="Gingerbread man" loading="lazy">
+          <img src="art/snowman.webp" width="96" height="96" alt="Snowman" loading="lazy">
+        </div>
+        Christmas 3D
+      </li>
+    </ul>
+    <figcaption>From Toffee's own packs, with artwork from <a href="https://github.com/microsoft/fluentui-emoji" rel="noreferrer">Fluent Emoji</a> and <a href="https://3dicons.co/collection/b003d3-christmas" rel="noreferrer">3dicons by Realvjy</a>.</figcaption>
+  </figure>
 </section>
 <section id="artists" class="artists wrap" aria-labelledby="artist-title">
   <img src="art/artists.svg" width="560" height="510" alt="A sticker sheet with a smiling cat, star, heart and flower" loading="lazy">
@@ -249,7 +283,7 @@ today!</textarea>
     </div>
   </div>
 </dialog>
-<script defer src="toffee.js?v=5"></script>
+<script defer src="toffee.js?v=6"></script>
 </main>
     <footer class="wrap">
       <span>Made by <a href="https://mcsoftware.dev/">MC Software</a></span>

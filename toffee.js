@@ -135,6 +135,69 @@ signup.addEventListener('submit', async event => {
   }
 })
 
+// Keep the built-in samples and their credits together when Studio has no features.
+const showcase = document.querySelector('#stickers figure')
+const samples = showcase.querySelector('.packs')
+const credits = showcase.querySelector('figcaption')
+
+function artistPack(pack) {
+  if (!pack || ![pack.title, pack.artist, pack.website, pack.image].every(s => typeof s === 'string' && s.trim())) return
+  if (!/^\/api\/v1\/landing-packs\/[a-f0-9]{32}\.png$/.test(pack.image)) return
+  let website
+  try {
+    website = new URL(pack.website)
+  } catch {
+    return
+  }
+  if (website.protocol !== 'https:' || website.username || website.password) return
+
+  const row = document.createElement('li')
+  const image = new Image(512, 512)
+  image.alt = ''
+  image.loading = 'lazy'
+  image.crossOrigin = 'anonymous'
+  image.referrerPolicy = 'no-referrer'
+  image.src = new URL(pack.image, showcase.dataset.feed)
+  const credit = document.createElement('a')
+  credit.href = website
+  credit.rel = 'noreferrer'
+  credit.textContent = pack.artist
+  const label = document.createElement('div')
+  label.append(pack.title, document.createElement('br'), credit)
+  row.append(image, label)
+  return row
+}
+
+async function showArtistPacks() {
+  const list = samples.cloneNode(false)
+  list.classList.add('artist-packs')
+  try {
+    const response = await fetch(showcase.dataset.feed, {
+      credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error'
+    })
+    if (!response.ok) return
+    const data = await response.json()
+    if (data?.version !== 1 || !Array.isArray(data.packs)) return
+    for (const pack of data.packs) {
+      const row = artistPack(pack)
+      if (row) list.append(row)
+    }
+  } catch {
+    return
+  }
+  if (!list.childElementCount) return
+  list.addEventListener('error', event => {
+    event.target.closest('li').remove()
+    if (list.isConnected && !list.childElementCount) {
+      list.replaceWith(samples)
+      credits.hidden = false
+    }
+  }, true)
+  samples.replaceWith(list)
+  credits.hidden = true
+}
+showArtistPacks()
+
 // Keep existing links to the free plan FAQ working.
 function revealFreePlan() {
   if (location.hash === '#free') document.querySelector('#free').open = true
