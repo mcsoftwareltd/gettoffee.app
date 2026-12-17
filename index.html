@@ -38,7 +38,7 @@
 
     <link rel="icon" type="image/png" sizes="360x360" href="art/icon.png">
     <link rel="apple-touch-icon" sizes="360x360" href="art/icon.png">
-    <link rel="stylesheet" href="toffee.css?v=2">
+    <link rel="stylesheet" href="toffee.css?v=6">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -63,7 +63,15 @@
   </div>
 </div>
 
-      <p class="platforms">For iPhone and iPad</p>
+
+      <div class="platforms">
+        For iPhone and iPad
+        <button id="android" type="button" aria-haspopup="dialog" aria-controls="android-sheet" hidden><img src="art/android.svg" alt="" width="24" height="14">Looking for Android?</button>
+        <details class="android-fallback">
+          <summary><img src="art/android.svg" alt="" width="24" height="14">Looking for Android?</summary>
+          <p>Turn on JavaScript to request one Android launch email. <a href="privacy/index.html#android">Privacy</a></p>
+        </details>
+      </div>
     </div>
     <div class="preview" role="group" aria-label="Try a shared widget">
   <div class="phone" aria-hidden="true">
@@ -215,7 +223,20 @@ today!</textarea>
 
   </div>
 </section>
-<dialog aria-label="Toffee app demo">
+<dialog id="android-sheet" aria-labelledby="android-title" aria-describedby="android-info">
+  <div>
+    <h2 id="android-title" tabindex="-1" autofocus><img src="art/heart.png" width="30" height="30" alt="">Toffee for Android</h2>
+    <button type="button" class="close" aria-label="Close Android signup">×</button>
+    <p id="android-info">Get one email when Toffee launches on Android. No launch date yet. No marketing emails. <a href="privacy/index.html#android">Privacy</a></p>
+    <form method="post" action="https://studio.gettoffee.app/api/v1/android-launch">
+      <input type="email" aria-label="Email address" placeholder="Email address" aria-describedby="android-info"
+             autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" pattern=".+@.+\..+">
+      <button class="button" type="submit">Notify me</button>
+    </form>
+    <p role="status" tabindex="-1"></p>
+  </div>
+</dialog>
+<dialog id="demo" aria-label="Toffee app demo">
   <form method="dialog"><button aria-label="Close demo">×</button></form>
   <video controls playsinline preload="none" poster="art/exchange.webp" src="art/exchange.mp4" aria-label="A friend sees your note when their widget refreshes. They draw a heart on the shared canvas. You see it the next time your widget refreshes."></video>
   <div class="playback-error" hidden>
@@ -228,7 +249,7 @@ today!</textarea>
     </div>
   </div>
 </dialog>
-<script defer src="toffee.js?v=2"></script>
+<script defer src="toffee.js?v=5"></script>
 </main>
     <footer class="wrap">
       <span>Made by <a href="https://mcsoftware.dev/">MC Software</a></span>
@@ -244,6 +265,9 @@ today!</textarea>
         <a href="art/FluentEmoji-LICENSE.txt">Sticker credits</a>
       </nav>
     </footer>
+
+    <p class="android-credit wrap">Android is a trademark of Google LLC. The <a href="https://developer.android.com/distribute/marketing-tools/brand-guidelines#android_robot">Android robot</a> is reproduced from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>
+
 
     <aside id="analytics" aria-label="Analytics cookies" data-id="G-7VNG6S37MS" hidden>
       <p>We use optional Google Analytics cookies to count visits and beta invite clicks. <a href="privacy/index.html#website">Privacy</a></p>

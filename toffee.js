@@ -68,6 +68,73 @@ tray.querySelector('.reset').addEventListener('click', () => {
   chooseSticker(choices[0])
 })
 
+const trigger = document.querySelector('#android')
+const android = document.querySelector('#android-sheet')
+const signup = android.querySelector('form')
+const email = signup.querySelector('input')
+const feedback = android.querySelector('[role=status]')
+if (android.showModal) {
+  document.querySelector('.android-fallback').hidden = true
+  trigger.hidden = false
+  trigger.addEventListener('click', () => android.showModal())
+  android.querySelector('.close').addEventListener('click', () => android.close())
+  android.addEventListener('click', event => {
+    if (event.target === android) android.close()
+  })
+  android.addEventListener('close', () => {
+    if (!android.open) trigger.focus({ preventScroll: true })
+  })
+  // Native modal focus makes the page inert. Wrap at the edges before Tab reaches browser chrome.
+  android.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return
+    const first = android.querySelector('.close')
+    const last = signup.hidden ? android.querySelector('a') : signup.querySelector('button')
+    if (event.shiftKey && (event.target === first || event.target.id === 'android-title')) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && (event.target === last || event.target === feedback)) {
+      event.preventDefault()
+      first.focus()
+    }
+  })
+}
+signup.addEventListener('submit', async event => {
+  event.preventDefault()
+  if (email.readOnly) return
+  email.readOnly = true
+  const button = signup.querySelector('button')
+  button.setAttribute('aria-disabled', 'true')
+  feedback.textContent = 'Saving...'
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 15000)
+  try {
+    const response = await fetch(signup.action, {
+      method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.value.trim() }), signal: controller.signal
+    })
+    if (response.status === 204) {
+      signup.reset()
+      signup.hidden = true
+      feedback.textContent = 'You are on the list. We will send one email at launch.'
+      if (android.open) feedback.focus()
+    } else if (response.status === 400) {
+      feedback.textContent = 'Check your email address and try again.'
+      if (android.open) email.focus()
+    } else if (response.status === 429) {
+      feedback.textContent = 'Too many attempts. Please try again in a minute.'
+    } else {
+      throw new Error()
+    }
+  } catch {
+    feedback.textContent = 'We could not save your email. Please try again later.'
+  } finally {
+    clearTimeout(timeout)
+    email.readOnly = false
+    button.removeAttribute('aria-disabled')
+  }
+})
+
 // Keep existing links to the free plan FAQ working.
 function revealFreePlan() {
   if (location.hash === '#free') document.querySelector('#free').open = true
@@ -75,7 +142,7 @@ function revealFreePlan() {
 window.addEventListener('hashchange', revealFreePlan)
 revealFreePlan()
 
-const demo = document.querySelector('dialog')
+const demo = document.querySelector('#demo')
 const video = demo.querySelector('video')
 if (demo.showModal) {
   const fallback = demo.querySelector('.playback-error')

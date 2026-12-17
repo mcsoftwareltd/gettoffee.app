@@ -77,7 +77,40 @@ nav a:hover, .interest:hover, .watch:hover { color: var(--accent) }
 .button:hover { background: var(--accent) }
 .watch, .interest { gap: 10px; min-height: 44px }
 .watch svg { width: 28px }
-.platforms { font-size: 14px; font-weight: 500; margin-top: 14px; color: var(--soft) }
+.platforms { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; font-size: 14px; font-weight: 500; margin-top: 4px; color: var(--soft) }
+#android, .android-fallback summary { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; font: inherit; font-weight: 650; letter-spacing: normal }
+#android:hover, .android-fallback summary:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em }
+.android-fallback { border: 0 }
+.android-fallback summary::after { content: none }
+.android-fallback p { padding: 0; max-width: 25em }
+.android-fallback a { text-decoration: underline }
+@media (max-width: 820px) {
+  .platforms { justify-content: center }
+}
+
+/* Keep the page still while the native dialog owns focus. */
+html:has(#android-sheet[open]) { overflow: hidden }
+#android-sheet { width: min(92%, 420px); max-height: 90dvh; overflow: auto; overscroll-behavior: contain; border-radius: 24px; background: var(--warm); box-shadow: 0 12px 60px #26112333; font-size: 15px; line-height: 1.45 }
+#android-sheet::backdrop { background: #2c192666; backdrop-filter: none }
+#android-sheet > div { position: relative; padding: 24px }
+#android-title { display: flex; align-items: center; gap: 8px; padding-right: 32px; font-size: clamp(21px, 6vw, 25px); outline: none }
+#android-sheet .close { position: absolute; right: 10px; top: 16px; width: 44px; height: 44px; border-radius: 50%; font: 24px/1 system-ui }
+#android-sheet .close:hover { background: #f9e5dc }
+#android-info { color: var(--soft); margin-top: 10px; text-wrap: pretty }
+#android-sheet a { text-decoration: underline; text-underline-offset: .15em; font-weight: 650; color: var(--accent) }
+#android-sheet form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
+#android-sheet input { flex: 3 1 140px; min-height: 44px; min-width: 0; background: white; border: 1px solid #a68066; border-radius: 12px; font: 16px system-ui; color: inherit; padding: 10px 12px }
+#android-sheet input::placeholder { color: var(--soft) }
+#android-sheet .button { flex: 1 0 auto; padding: 12px 16px; background: var(--accent); font-weight: 700 }
+#android-sheet .button:hover { background: var(--ink) }
+#android-sheet .button[aria-disabled] { cursor: wait; background: var(--soft) }
+#android-sheet [role=status]:not(:empty) { margin-top: 12px; font-weight: 650 }
+@media (max-width: 640px) {
+  #android-sheet { width: 100%; max-width: none; margin: auto 0 0; border-radius: 24px 24px 0 0 }
+  #android-sheet > div { padding: 22px 20px calc(22px + env(safe-area-inset-bottom)) }
+}
+.android-credit { color: var(--soft); font-size: 12px; padding-bottom: 20px }
+.android-credit a { text-decoration: underline }
 
 /* The editor and widget scale together. The preview is an illustration of the Home Screen. */
 .preview { position: relative; aspect-ratio: 1.03; container-type: inline-size; isolation: isolate; user-select: none; --scale: 1 }
@@ -171,7 +204,7 @@ footer a { font-weight: 620 }
 }
 dialog { border: none; padding: 0; color: var(--ink); background: transparent; overflow: visible }
 dialog::backdrop { background: #161425c9; backdrop-filter: blur(8px) }
-dialog form button { position: absolute; z-index: 1; right: -8px; top: -14px; min-width: 44px; height: 44px; font-size: 30px; border-radius: 50%; background: white; box-shadow: 0 2px 8px #39202124 }
+dialog form[method=dialog] button { position: absolute; z-index: 1; right: -8px; top: -14px; min-width: 44px; height: 44px; font-size: 30px; border-radius: 50%; background: white; box-shadow: 0 2px 8px #39202124 }
 .playback-error { background: var(--warm); padding: 32px 24px; border-radius: 22px; width: min(85vw, 410px); max-height: 85dvh; overflow: auto }
 .playback-error h2 { font-size: 28px }
 .playback-error p { margin-block: 16px }
@@ -225,7 +258,7 @@ video { border-radius: 22px; display: block; width: min(85vw, 48dvh); aspect-rat
   .hero .wrap { padding-top: 21px; gap: 30px }
   .hero h1 { font-size: min(15vw,90px) }
   .lead { font-size: 17px; max-width: 22em; margin-block: clamp(28px, 7vw, 40px) 18px }
-  .platforms { margin-top: 12px }
+  .platforms { margin-top: 2px; column-gap: 14px }
   .actions { gap: 6px 16px }
   .button { padding: 15px 17px }
   .watch { gap: 7px }
