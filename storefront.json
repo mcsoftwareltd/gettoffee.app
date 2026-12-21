@@ -1,4 +1,19 @@
 {
   "version": 1,
-  "featured": []
+  "featured": [
+    {
+      "artistID": "af387119b58cea728",
+      "packID": "matteosfirstpack",
+      "startsAt": "2026-12-21",
+      "endsAt": "2026-12-27"
+    }
+  ],
+  "banners": [
+    {
+      "artistID": "af387119b58cea728",
+      "packID": "matteosfirstpack",
+      "startsAt": "2026-12-21",
+      "endsAt": "2026-12-27"
+    }
+  ]
 }
