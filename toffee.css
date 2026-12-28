@@ -76,19 +76,23 @@ nav a:hover, .interest:hover, .watch:hover { color: var(--accent) }
 .button { min-height: 44px; padding: 18px 25px; background: var(--ink); color: white; box-shadow: 0 5px 12px #41251c1c }
 .button:hover { background: var(--accent) }
 .access .actions { flex-wrap: nowrap; align-items: stretch; gap: 12px }
-.access .button { flex: 1; text-align: center; text-wrap: balance; padding-inline: 10px }
-.button.outline { background: var(--warm); color: var(--ink) }
+.access .actions > * { flex: 1; min-width: 0 }
+.access .button { text-align: center; text-wrap: balance; padding-inline: 10px }
+.button.outline { background: var(--warm); color: var(--ink); letter-spacing: inherit }
 .button.outline:hover { color: var(--accent) }
+.access .actions:has(.play) { gap: 16px }
+.play { display: flex; align-items: center; justify-content: center }
+.play img { width: min(100%, 216px); height: auto }
 .watch, .interest { gap: 10px; min-height: 44px }
 .watch { font-weight: 650 }
 .watch svg { width: 28px }
-.platforms { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; font-size: 14px; font-weight: 500; margin-top: 4px; color: var(--soft) }
-#android, .android-fallback summary { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; font: inherit; font-weight: 650; letter-spacing: normal }
-#android:hover, .android-fallback summary:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em }
+.platforms { display: flex; margin-top: 8px; color: var(--soft); font-size: 14px }
 .android-fallback { border: 0 }
+.android-fallback summary { font: inherit }
 .android-fallback summary::after { content: none }
-.android-fallback p { padding: 0; max-width: 25em }
+.android-fallback p { padding: 8px 0 0; font: 400 14px/1.45 system-ui }
 .android-fallback a { text-decoration: underline }
+.access .actions:has(details[open]) { align-items: start }
 @media (max-width: 820px) {
   .platforms { justify-content: center }
 }
@@ -278,7 +282,6 @@ video { border-radius: 22px; display: block; width: min(85vw, 48dvh); aspect-rat
   .hero .wrap { padding-top: 21px; gap: 30px }
   .hero h1 { font-size: min(15vw,90px) }
   .lead { font-size: 17px; max-width: 22em; margin-block: clamp(28px, 7vw, 40px) 18px }
-  .platforms { margin-top: 2px; column-gap: 14px }
   .actions { gap: 6px 16px }
   .button { padding: 15px 17px }
   .watch { gap: 7px }
