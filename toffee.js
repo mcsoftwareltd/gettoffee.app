@@ -68,15 +68,20 @@ tray.querySelector('.reset').addEventListener('click', () => {
   chooseSticker(choices[0])
 })
 
-const trigger = document.querySelector('#android')
 const android = document.querySelector('#android-sheet')
-const signup = android.querySelector('form')
-const email = signup.querySelector('input')
-const feedback = android.querySelector('[role=status]')
-if (android.showModal) {
-  document.querySelector('.android-fallback').hidden = true
-  trigger.hidden = false
-  trigger.addEventListener('click', () => android.showModal())
+if (android?.showModal) {
+  const signup = android.querySelector('form')
+  const email = signup.querySelector('input')
+  const feedback = android.querySelector('[role=status]')
+  let trigger
+  for (const fallback of document.querySelectorAll('.android-fallback')) fallback.hidden = true
+  for (const button of document.querySelectorAll('[aria-controls="android-sheet"]')) {
+    button.hidden = false
+    button.addEventListener('click', () => {
+      trigger = button
+      android.showModal()
+    })
+  }
   android.querySelector('.close').addEventListener('click', () => android.close())
   android.addEventListener('click', event => {
     if (event.target === android) android.close()
@@ -97,43 +102,43 @@ if (android.showModal) {
       first.focus()
     }
   })
-}
-signup.addEventListener('submit', async event => {
-  event.preventDefault()
-  if (email.readOnly) return
-  email.readOnly = true
-  const button = signup.querySelector('button')
-  button.setAttribute('aria-disabled', 'true')
-  feedback.textContent = 'Saving...'
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 15000)
-  try {
-    const response = await fetch(signup.action, {
-      method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.value.trim() }), signal: controller.signal
-    })
-    if (response.status === 204) {
-      signup.reset()
-      signup.hidden = true
-      feedback.textContent = 'You are on the list. We will send one email at launch.'
-      if (android.open) feedback.focus()
-    } else if (response.status === 400) {
-      feedback.textContent = 'Check your email address and try again.'
-      if (android.open) email.focus()
-    } else if (response.status === 429) {
-      feedback.textContent = 'Too many attempts. Please try again in a minute.'
-    } else {
-      throw new Error()
+  signup.addEventListener('submit', async event => {
+    event.preventDefault()
+    if (email.readOnly) return
+    email.readOnly = true
+    const button = signup.querySelector('button')
+    button.setAttribute('aria-disabled', 'true')
+    feedback.textContent = 'Saving...'
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 15000)
+    try {
+      const response = await fetch(signup.action, {
+        method: 'POST', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.value.trim() }), signal: controller.signal
+      })
+      if (response.status === 204) {
+        signup.reset()
+        signup.hidden = true
+        feedback.textContent = 'You are on the list. We will send one email at launch.'
+        if (android.open) feedback.focus()
+      } else if (response.status === 400) {
+        feedback.textContent = 'Check your email address and try again.'
+        if (android.open) email.focus()
+      } else if (response.status === 429) {
+        feedback.textContent = 'Too many attempts. Please try again in a minute.'
+      } else {
+        throw new Error()
+      }
+    } catch {
+      feedback.textContent = 'We could not save your email. Please try again later.'
+    } finally {
+      clearTimeout(timeout)
+      email.readOnly = false
+      button.removeAttribute('aria-disabled')
     }
-  } catch {
-    feedback.textContent = 'We could not save your email. Please try again later.'
-  } finally {
-    clearTimeout(timeout)
-    email.readOnly = false
-    button.removeAttribute('aria-disabled')
-  }
-})
+  })
+}
 
 // Keep the built-in samples and their credits together when Studio has no features.
 const showcase = document.querySelector('#stickers figure')
