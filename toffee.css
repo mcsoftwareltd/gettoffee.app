@@ -75,7 +75,12 @@ nav a:hover, .interest:hover, .watch:hover { color: var(--accent) }
 .actions { flex-wrap: wrap; gap: 15px 28px; font-weight: 710; font-size: 17px; letter-spacing: -.02em }
 .button { min-height: 44px; padding: 18px 25px; background: var(--ink); color: white; box-shadow: 0 5px 12px #41251c1c }
 .button:hover { background: var(--accent) }
+.access .actions { flex-wrap: nowrap; align-items: stretch; gap: 12px }
+.access .button { flex: 1; text-align: center; text-wrap: balance; padding-inline: 10px }
+.button.outline { background: var(--warm); color: var(--ink) }
+.button.outline:hover { color: var(--accent) }
 .watch, .interest { gap: 10px; min-height: 44px }
+.watch { font-weight: 650 }
 .watch svg { width: 28px }
 .platforms { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; font-size: 14px; font-weight: 500; margin-top: 4px; color: var(--soft) }
 #android, .android-fallback summary { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0; font: inherit; font-weight: 650; letter-spacing: normal }
