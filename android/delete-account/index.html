@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#fefaf4">
 
 
 
@@ -38,7 +37,10 @@
 
     <link rel="icon" type="image/png" sizes="96x96" href="../../art/toffee-favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
-    <link rel="stylesheet" href="../../toffee.css?v=7">
+    <meta name="color-scheme" content="light dark">
+    <script src="../../theme.js?v=1"></script>
+    <link rel="stylesheet" href="../../toffee.css?v=9">
+
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -109,6 +111,15 @@
         <a href="../../terms/index.html#report">Report a problem</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">iOS app licence</a>
         <a href="../../art/FluentEmoji-LICENSE.txt">Sticker credits</a>
+        <label class="appearance" hidden>
+          Appearance
+          <select>
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+
       </nav>
     </footer>
 
